@@ -1,0 +1,31 @@
+
+
+<div class="page-card">
+  <div class="page-header">
+    <i class="fas fa-user-plus"></i>
+    <h2>Add a New Doctor</h2>
+  </div>
+
+  <div *ngIf="showAlert" class="in-app-alert" [ngClass]="alertType === 'success' ? 'alert-success' : 'alert-error'">
+    <i class="alert-icon fas" [ngClass]="alertType === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'"></i>
+    {{alertMsg}}
+  </div>
+
+  <div class="form-card">
+    <div class="form-group">
+      <label><i class="fas fa-user me-2"></i>Doctor Name</label>
+      <input type="text" [(ngModel)]="doctorName" required #name="ngModel" placeholder="Enter doctor name">
+      <div *ngIf="name.invalid && name.dirty && name.touched" class="error-msg">
+        <i class="fas fa-exclamation-circle me-1"></i>Name is required
+      </div>
+    </div>
+    <div class="mt-3">
+      <button class="btn-submit" (click)="addDoctor()" [disabled]="!doctorName">
+        <i class="fas fa-plus me-2"></i>Add Doctor
+      </button>
+      <a class="btn-cancel" routerLink="/view-doctor">
+        <i class="fas fa-times me-2"></i>Cancel
+      </a>
+    </div>
+  </div>
+</div>

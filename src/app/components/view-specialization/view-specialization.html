@@ -1,0 +1,34 @@
+
+
+<div class="page-card">
+  <div class="page-header">
+    <i class="fas fa-stethoscope"></i>
+    <h2>View Specializations</h2>
+  </div>
+
+  <div *ngIf="showAlert" class="in-app-alert" [ngClass]="alertType === 'success' ? 'alert-success' : 'alert-error'">
+    <i class="alert-icon fas" [ngClass]="alertType === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'"></i>
+    {{alertMsg}}
+  </div>
+
+  <table *ngIf="specializationList">
+    <thead>
+      <tr>
+        <th><i class="fas fa-code me-2"></i>Specialization Code</th>
+        <th><i class="fas fa-briefcase-medical me-2"></i>Specialization Name</th>
+        <th><i class="fas fa-cog me-2"></i>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let spec of specializationList">
+        <td><span class="badge-id">{{spec.specializationCode}}</span></td>
+        <td>{{spec.specializationName}}</td>
+        <td>
+          <button class="btn-action" (click)="viewDoctors(spec.specializationCode)">
+            <i class="fas fa-user-md me-1"></i>View Doctors
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

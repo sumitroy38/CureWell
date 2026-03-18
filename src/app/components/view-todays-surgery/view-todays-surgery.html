@@ -1,0 +1,46 @@
+
+<div class="page-card">
+  <div class="page-header">
+    <i class="fas fa-procedures"></i>
+    <h2>View Today's Surgery</h2>
+  </div>
+
+  <div *ngIf="showAlert" class="in-app-alert" [ngClass]="alertType === 'success' ? 'alert-success' : 'alert-error'">
+    <i class="alert-icon fas" [ngClass]="alertType === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'"></i>
+    {{alertMsg}}
+  </div>
+
+  <div *ngIf="surgeryList && surgeryList.length === 0" class="in-app-alert alert-success">
+    <i class="alert-icon fas fa-info-circle"></i>
+    No surgeries scheduled for today.
+  </div>
+
+  <table *ngIf="surgeryList && surgeryList.length > 0">
+    <thead>
+      <tr>
+        <th><i class="fas fa-hashtag me-2"></i>Surgery Id</th>
+        <th><i class="fas fa-user-md me-2"></i>Doctor Id</th>
+        <th><i class="fas fa-calendar me-2"></i>Surgery Date</th>
+        <th><i class="fas fa-clock me-2"></i>Start Time</th>
+        <th><i class="fas fa-clock me-2"></i>End Time</th>
+        <th><i class="fas fa-tag me-2"></i>Category</th>
+        <th><i class="fas fa-cog me-2"></i>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let surgery of surgeryList">
+        <td><span class="badge-id">{{surgery.surgeryID}}</span></td>
+        <td>{{surgery.doctorID}}</td>
+        <td>{{surgery.surgeryDate | date:'dd/MM/yyyy'}}</td>
+        <td>{{surgery.startTime}}</td>
+        <td>{{surgery.endTime}}</td>
+        <td><span class="badge-id">{{surgery.surgeryCategory}}</span></td>
+        <td>
+          <button class="btn-action" (click)="editSurgery(surgery.surgeryID, surgery.surgeryCategory, surgery.surgeryDate, surgery.startTime, surgery.endTime, surgery.doctorID)">
+            <i class="fas fa-edit me-1"></i>Edit Time
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

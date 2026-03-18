@@ -1,0 +1,46 @@
+<div class="page-card">
+  <div class="page-header">
+    <i class="fas fa-procedures"></i>
+    <h2>Update Surgery</h2>
+  </div>
+  <div class="form-card">
+    <div class="form-group">
+      <label><i class="fas fa-hashtag me-2"></i>Surgery Id</label>
+      <input type="text" [(ngModel)]="surgeryId" readonly>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-user-md me-2"></i>Doctor Id</label>
+      <input type="text" [(ngModel)]="doctorId" readonly>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-calendar me-2"></i>Surgery Date</label>
+      <input type="text" [(ngModel)]="surgeryDate" readonly>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-clock me-2"></i>Start Time (24 Hours Format)</label>
+      <input type="number" [(ngModel)]="startTime" required #start="ngModel" placeholder="e.g. 9.00">
+      <div *ngIf="start.invalid && start.dirty && start.touched" class="error-msg">
+        <i class="fas fa-exclamation-circle me-1"></i>Start time is required.
+      </div>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-clock me-2"></i>End Time (24 Hours Format)</label>
+      <input type="number" [(ngModel)]="endTime" required #end="ngModel" placeholder="e.g. 14.00">
+      <div *ngIf="end.invalid && end.dirty && end.touched" class="error-msg">
+        <i class="fas fa-exclamation-circle me-1"></i>End time is required.
+      </div>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-tag me-2"></i>Surgery Category</label>
+      <input type="text" [(ngModel)]="surgeryCategory" readonly>
+    </div>
+    <div class="mt-3">
+      <button class="btn-submit" (click)="editSurgery()">
+        <i class="fas fa-save me-2"></i>Update
+      </button>
+      <a class="btn-cancel" routerLink="/view-todays-surgery">
+        <i class="fas fa-times me-2"></i>Cancel
+      </a>
+    </div>
+  </div>
+</div>
